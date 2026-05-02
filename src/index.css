@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-arabic: "Cairo", sans-serif;
+
+  --color-gold: #C5A037;
+  --color-salon-black: #0A0A0A;
+  --color-salon-dark: #121212;
+  --color-salon-cream: #F5F2ED;
+  --color-salon-white: #FFFFFF;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F2ED;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  color-scheme: dark;
+}
+
+/* Fix for date/time picker icons on dark background */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(100%) saturate(500%) hue-rotate(10deg);
+  cursor: pointer;
+}
+
+[dir="rtl"] {
+  font-family: "Cairo", sans-serif;
+}
+
+[dir="ltr"] {
+  font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: -0.02em;
+  color: #F5F2ED;
+}
+
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+}
+
+.video-overlay {
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.9) 100%);
+}
+
+.section-divider {
+  @apply w-24 h-[1px] bg-gold mx-auto my-8;
+}
