@@ -6,22 +6,22 @@ const Footer = () => {
   const { t, language } = useLanguage();
 
   return (
-    <footer id="contact" className="bg-salon-black py-24 border-t border-white/5">
+    <footer id="contact" className="bg-salon-black py-24 border-t border-salon-line">
       <div className="max-w-7xl mx-auto px-8 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
           {/* Brand */}
           <div>
             <div className="mb-8">
-               <span className="text-2xl font-serif italic font-bold tracking-widest text-salon-cream uppercase">Le Mistri</span>
+               <span className="text-2xl font-serif italic font-bold tracking-widest text-salon-cream uppercase">My Mistri</span>
             </div>
             <p className="text-salon-cream/40 font-light leading-relaxed mb-8 text-sm italic">
               Parisian Elegance. Moroccan Luxury. 
               The ultimate destination for elite beauty artistry.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Instagram size={16} /></a>
-              <a href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Facebook size={16} /></a>
-              <a href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Twitter size={16} /></a>
+              <a href="https://www.instagram.com/my_mistri_salon" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-salon-line rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Instagram size={16} /></a>
+              <a href="#" className="w-10 h-10 border border-salon-line rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Facebook size={16} /></a>
+              <a href="#" className="w-10 h-10 border border-salon-line rounded-full flex items-center justify-center text-salon-cream/60 hover:border-gold hover:text-gold transition-all"><Twitter size={16} /></a>
             </div>
           </div>
 
@@ -55,7 +55,7 @@ const Footer = () => {
             <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold mb-10">Direct Access</h4>
             <a 
               href="https://wa.me/yournumber" 
-              className="flex items-center justify-center space-x-2 bg-gold text-salon-black py-5 px-8 rounded-sm hover:bg-salon-cream transition-all group"
+              className="flex items-center justify-center space-x-2 bg-gold text-salon-black py-5 px-8 rounded-sm hover:bg-salon-cream transition-all group shadow-lg shadow-gold/20"
             >
               <MessageCircle size={16} />
               <span className="text-[10px] font-bold uppercase tracking-widest">{t.contact.whatsapp}</span>
@@ -64,19 +64,38 @@ const Footer = () => {
         </div>
 
         {/* Map */}
-        <div className="w-full h-80 bg-salon-dark rounded-sm overflow-hidden mb-12 grayscale opacity-20 hover:opacity-100 hover:grayscale-0 transition-all duration-1000 border border-white/5">
+        <a 
+          href="https://maps.app.goo.gl/JCF686V7yrhNDBFQ7?g_st=ic" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="block w-full h-80 bg-salon-dark rounded-sm overflow-hidden mb-12 grayscale opacity-40 hover:opacity-100 hover:grayscale-0 transition-all duration-1000 border border-salon-line relative group"
+        >
+           <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-salon-black/40">
+             <span className="bg-gold text-salon-black px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm">
+               {language === 'fr' ? 'Ouvrir dans Google Maps' : 'فتح في خرائط جوجل'}
+             </span>
+           </div>
            <iframe 
-             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3434.624734842131!2d-9.56947268487199!3d30.41029198177579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb3b6f000000000%3A0x0!2sAgadir%20Lirac!5e0!3m2!1sen!2sma!4v1625123456789!5m2!1sen!2sma" 
+             src="https://maps.google.com/maps?q=My%20Mistri%20Salon%20Agadir&t=&z=17&ie=UTF8&iwloc=&output=embed" 
              width="100%" 
              height="100%" 
              style={{ border: 0 }} 
              allowFullScreen 
              loading="lazy"
+             className="pointer-events-none"
            ></iframe>
-        </div>
+        </a>
 
-        <div className="text-center pt-8 border-t border-white/5 text-salon-cream/20 text-[9px] tracking-[0.4em] uppercase font-bold">
-          © {new Date().getFullYear()} Le Mistri Agadir. Excellence in Beauty.
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-salon-line gap-4">
+          <div className="text-salon-cream/20 text-[9px] tracking-[0.4em] uppercase font-bold text-center md:text-left">
+            © {new Date().getFullYear()} My Mistri Agadir. excellence in beauty.
+          </div>
+          <a 
+            href="/admin" 
+            className="text-[9px] tracking-[0.4em] uppercase font-bold text-salon-cream/10 hover:text-gold/40 transition-colors"
+          >
+            Admin
+          </a>
         </div>
       </div>
     </footer>

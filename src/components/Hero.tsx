@@ -8,28 +8,22 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden flex items-center bg-salon-black">
-      {/* Background Image Fallback with Soft Motion (Ken Burns) */}
-      <motion.div 
-        initial={{ scale: 1 }}
-        animate={{ scale: 1.1 }}
-        transition={{ duration: 20, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-        className="absolute inset-0 z-0 bg-cover bg-center opacity-30 grayscale-[0.2]"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80')" }}
-      />
-      
-      {/* Resilient Video Layer - High Visibility */}
-      <div className="absolute inset-0 z-1 pointer-events-none">
-        <iframe 
-          src="https://www.youtube.com/embed/9No-FiEsqLA?autoplay=1&mute=1&controls=0&loop=1&playlist=9No-FiEsqLA&rel=0&showinfo=0&iv_load_policy=3&modestbranding=1" 
-          className="absolute inset-0 w-full h-full opacity-60"
-          frameBorder="0" 
-          allow="autoplay; encrypted-media" 
-          title="Beauty Background Video"
-        ></iframe>
+      {/* Cinematic Background Image with Ken Burns Effect */}
+      <div className="absolute inset-0 z-0">
+        <motion.div 
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1.25 }}
+          transition={{ duration: 25, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+          className="absolute inset-0 bg-cover bg-center grayscale-[0.1]"
+          style={{ 
+            backgroundImage: "url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=100')",
+          }}
+        />
         
-        {/* Cinematic Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-salon-black/80 via-transparent to-salon-black" />
-        <div className="absolute inset-0 bg-salon-black/30" />
+        {/* Cinematic Overlays - Use dynamic classes to handle light/dark mode better */}
+        <div className="absolute inset-0 bg-salon-black/40 dark:bg-salon-black/60 transition-colors duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-b from-salon-black/80 via-transparent to-salon-black dark:from-salon-black/90 dark:to-salon-black transition-colors duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-r from-salon-black via-transparent to-transparent opacity-40 dark:opacity-60 px-4 transition-opacity duration-500" />
       </div>
 
       <div className="max-w-7xl mx-auto px-8 md:px-12 w-full relative z-10 pt-20">

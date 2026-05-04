@@ -6,7 +6,7 @@ const Gallery = () => {
   const { t } = useLanguage();
 
   const images = [
-    'https://images.unsplash.com/photo-1522337363513-39359f63503d?auto=format&fit=crop&q=80&w=800',
+    '/src/assets/images/regenerated_image_1777873887431.png',
     'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=800',
     'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&q=80&w=800',
     'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=800',
@@ -31,7 +31,7 @@ const Gallery = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.05 }}
-            className="aspect-[4/5] overflow-hidden cursor-crosshair group relative border border-white/5"
+            className="aspect-[4/5] overflow-hidden cursor-crosshair group relative border border-salon-line"
           >
             <img 
               src={src} 

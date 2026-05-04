@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from './LanguageContext';
-import { Menu, X, Globe, Phone } from 'lucide-react';
+import { useTheme } from './ThemeContext';
+import { Menu, X, Globe, Phone, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const Header = () => {
   const { language, t, setLanguage } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -18,12 +20,13 @@ const Header = () => {
     { name: t.nav.home, href: '#' },
     { name: t.nav.services, href: '#services' },
     { name: t.nav.gallery, href: '#gallery' },
+    { name: t.testimonials.title, href: '#testimonials' },
   ];
 
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-        isScrolled ? 'bg-salon-black/90 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-10'
+        isScrolled ? 'bg-salon-black/95 backdrop-blur-xl border-b border-salon-line py-4' : 'bg-transparent py-10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-8 md:px-12 flex items-center justify-between">
@@ -52,20 +55,30 @@ const Header = () => {
 
         {/* Logo Middle */}
         <a href="#" className="flex flex-col items-center">
-          <h1 className="text-xl md:text-2xl font-serif font-bold tracking-[0.2em] text-salon-cream uppercase italic">
-            {language === 'fr' ? 'Le Mistri' : 'ميستري'}
+          <h1 className="text-xl md:text-2xl font-serif font-bold tracking-[0.2em] text-salon-cream uppercase italic transition-colors">
+            {language === 'fr' ? 'My Mistri' : 'ماي ميستري'}
           </h1>
-          <span className="text-[8px] tracking-[0.6em] text-gold uppercase mt-1">Paris</span>
+          <span className="text-[8px] tracking-[0.6em] text-gold uppercase mt-1">Agadir</span>
         </a>
 
         {/* Action area Right */}
-        <div className="flex items-center gap-4 md:gap-10">
-          <button 
-            onClick={() => setLanguage(language === 'fr' ? 'ar' : 'fr')}
-            className="text-[10px] font-black tracking-widest text-salon-cream/80 hover:text-gold transition-colors"
-          >
-            {language === 'fr' ? 'AR' : 'FR'}
-          </button>
+        <div className="flex items-center gap-4 md:gap-8">
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={toggleTheme}
+              className="p-2 text-salon-cream/80 hover:text-gold transition-colors"
+              aria-label="Toggle Theme"
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button 
+              onClick={() => setLanguage(language === 'fr' ? 'ar' : 'fr')}
+              className="text-[10px] font-black tracking-widest text-salon-cream/80 hover:text-gold transition-colors min-w-[30px]"
+            >
+              {language === 'fr' ? 'AR' : 'FR'}
+            </button>
+          </div>
           
           <a 
             href="#booking"
@@ -91,7 +104,7 @@ const Header = () => {
                   key={item.href} 
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-lg font-serif text-white hover:text-gold transition-colors border-b border-white/10 pb-2"
+                  className="text-lg font-serif text-salon-cream hover:text-gold transition-colors border-b border-salon-line pb-2"
                 >
                   {item.name}
                 </a>

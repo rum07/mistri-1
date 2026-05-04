@@ -42,8 +42,17 @@ export const translations: Record<'fr' | 'ar', TranslationSet> = {
       address: 'Agadir - L\'irac à côté de Barid Bank, Agadir',
       phone: '+212 528 123 456',
       whatsapp: 'Discutez sur WhatsApp',
-      hours: 'Dim - Ven: 15:00 - 22:00',
+      hours: 'Lun - Sam: 10:00 - 21:00',
       follow: 'Suivez-nous',
+    },
+    testimonials: {
+      title: 'Témoignages',
+      subtitle: 'Ce que nos clients disent de leur expérience chez My Mistri.',
+      list: [
+        { name: 'Sarah B.', text: 'Une expérience incroyable ! Le soin du visage était divin et l\'équipe est aux petits soins.', rating: 5 },
+        { name: 'Karim T.', text: 'Le meilleur salon d\'Agadir pour un massage relaxant. Je recommande vivement.', rating: 5 },
+        { name: 'Laila M.', text: 'Coiffure impeccable et service très professionnel. Une ambiance luxueuse.', rating: 4 },
+      ],
     },
   },
   ar: {
@@ -87,8 +96,17 @@ export const translations: Record<'fr' | 'ar', TranslationSet> = {
       address: 'أكادير - ليراك بجانب بريد بنك، أكادير',
       phone: '+212 528 123 456',
       whatsapp: 'تحدث معنا عبر واتساب',
-      hours: 'الأحد - الجمعة: 15:00 - 22:00',
+      hours: 'الاثنين - السبت: 10:00 - 21:00',
       follow: 'تابعنا',
+    },
+    testimonials: {
+      title: 'آراء زبائننا',
+      subtitle: 'ماذا يقول عملاؤنا عن تجربتهم في صالون مي ميستري.',
+      list: [
+        { name: 'سارة ب.', text: 'تجربة مذهلة! العناية بالوجه كانت رائعة والفريق مهتم للغاية بالتفاصيل.', rating: 5 },
+        { name: 'كريم ت.', text: 'أفضل صالون في أكادير للتدليك الاسترخائي. أنصح به بشدة.', rating: 5 },
+        { name: 'ليلى م.', text: 'تصفيف شعر مثالي وخدمة احترافية للغاية. أجواء فاخرة.', rating: 4 },
+      ],
     },
   },
 };

@@ -44,6 +44,15 @@ export interface TranslationSet {
     hours: string;
     follow: string;
   };
+  testimonials: {
+    title: string;
+    subtitle: string;
+    list: Array<{
+      name: string;
+      text: string;
+      rating: number;
+    }>;
+  };
 }
 
 export interface Service {
